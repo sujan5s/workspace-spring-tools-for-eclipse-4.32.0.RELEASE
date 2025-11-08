@@ -1,6 +1,5 @@
-import api from './api'
-
+import api from "./api";
 export const ask = async (question) => {
-  const res = await api.post('/chat/ask', { question })
-  return res.data
-}
+  const { data } = await api.post("/chat/ask", { question });
+  return data || {};
+};

@@ -1,26 +1,21 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import React from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
-  const { user, logout } = useAuth()
   return (
-    <nav className="bg-green-700 text-white px-6 py-3 flex justify-between items-center">
-      <Link to="/" className="text-lg font-semibold">🌿 Plant Nursery</Link>
-      <div className="flex gap-4 items-center">
-        <Link to="/cart">🛒 Cart</Link>
-        {user ? (
-          <>
-            <span>Hello, {user.username}</span>
-            <button onClick={logout} className="bg-white text-green-700 px-2 py-1 rounded">Logout</button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
+    <header>
+      <h1>🌿 FloraConnect</h1>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/plants">Plants</Link>
+        <Link to="/dashboard">Dashboard</Link>
+        <Link to="/cart">Cart</Link>
+        <Link to="/orders">Orders</Link>
+      </nav>
+      <div>
+        <Link to="/login" className="btn" style={{ background: "transparent", color: "var(--green)", border: "1px solid var(--green)" }}>Login</Link>
+        <Link to="/register" className="btn">Sign Up</Link>
       </div>
-    </nav>
-  )
+    </header>
+  );
 }

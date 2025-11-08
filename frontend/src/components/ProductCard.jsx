@@ -1,22 +1,13 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
 
 export default function ProductCard({ plant }) {
   return (
-    <div className="bg-white rounded-lg shadow p-4 hover:shadow-md transition">
-      <img
-        src={plant.imageUrl || 'https://via.placeholder.com/200'}
-        alt={plant.name}
-        className="w-full h-40 object-cover rounded"
-      />
-      <h3 className="mt-2 text-lg font-semibold">{plant.name}</h3>
-      <p className="text-green-600 font-bold">₹{plant.price}</p>
-      <Link
-        to={`/product/${plant.id}`}
-        className="mt-2 inline-block bg-green-600 text-white px-3 py-1 rounded"
-      >
-        View
-      </Link>
+    <div className="product-card">
+      <img src={plant.imageUrl} alt={plant.name} />
+      <h3>{plant.name}</h3>
+      <p>{plant.category}</p>
+      <p><strong>₹{plant.price}</strong></p>
+      <a href={`/product/${plant.id}`} className="btn">View Details</a>
     </div>
-  )
+  );
 }

@@ -1,31 +1,26 @@
-import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { getPlant } from '../services/plantService'
-import { useCart } from '../context/CartContext'
+import React, { useEffect, useState } from "react";
+import ProductCard from "../components/ProductCard";
 
-export default function ProductDetail() {
-  const { id } = useParams()
-  const [plant, setPlant] = useState(null)
-  const [, dispatch] = useCart()
+export default function Plants() {
+  const [plants, setPlants] = useState([]);
 
-  useEffect(() => { getPlant(id).then(setPlant) }, [id])
-
-  if (!plant) return <p>Loading...</p>
+  useEffect(() => {
+    // You can replace with real API later
+    setPlants([
+      { id: 1, name: "Fiddle Leaf Fig", category: "Indoor", price: 499, imageUrl: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6" },
+      { id: 2, name: "Snake Plant", category: "Indoor", price: 299, imageUrl: "https://images.unsplash.com/photo-1524592094714-0f0654e20314" },
+      { id: 3, name: "Rose", category: "Outdoor", price: 199, imageUrl: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6" },
+    ]);
+  }, []);
 
   return (
-    <div className="flex flex-col md:flex-row gap-8">
-      <img src={plant.imageUrl || 'https://via.placeholder.com/400'} alt={plant.name} className="w-96 rounded" />
-      <div>
-        <h2 className="text-3xl font-bold">{plant.name}</h2>
-        <p className="my-2 text-gray-700">{plant.description}</p>
-        <p className="text-green-700 font-bold text-xl">₹{plant.price}</p>
-        <button
-          className="mt-3 bg-green-700 text-white px-4 py-2 rounded"
-          onClick={() => dispatch({ type: 'ADD', item: { plantId: plant.id, qty: 1, plant } })}
-        >
-          Add to Cart
-        </button>
+    <div className="container">
+      <h2>All Plants</h2>
+      <div className="grid">
+        {plants.map((p) => (
+          <ProductCard key={p.id} plant={p} />
+        ))}
       </div>
     </div>
-  )
+  );
 }

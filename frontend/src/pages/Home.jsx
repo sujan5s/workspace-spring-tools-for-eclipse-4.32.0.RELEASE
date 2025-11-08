@@ -1,20 +1,14 @@
-import React, { useEffect, useState } from 'react'
-import { fetchPlants } from '../services/plantService'
-import ProductCard from '../components/ProductCard'
+import React from "react";
+import Hero from "../components/Hero";
 
 export default function Home() {
-  const [plants, setPlants] = useState([])
-
-  useEffect(() => {
-    fetchPlants().then(setPlants)
-  }, [])
-
   return (
     <div>
-      <h2 className="text-2xl font-semibold mb-4">Available Plants</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {plants.map(p => <ProductCard key={p.id} plant={p} />)}
+      <Hero />
+      <div className="container">
+        <h2>Shop All Plants</h2>
+        <p>Find beautiful indoor and outdoor plants from trusted nurseries.</p>
       </div>
     </div>
-  )
+  );
 }

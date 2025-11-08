@@ -1,4 +1,16 @@
-import api from './api'
+import api from "./api";
 
-export const fetchPlants = async () => (await api.get('/plants')).data
-export const getPlant = async (id) => (await api.get(`/plants/${id}`)).data
+export const fetchPlants = async () => {
+  const { data } = await api.get("/plants");
+  return data || [];
+};
+
+export const getPlant = async (id) => {
+  const { data } = await api.get(`/plants/${id}`);
+  return data;
+};
+
+export const createPlant = async (payload) => {
+  const { data } = await api.post("/seller/plants", payload);
+  return data;
+};
